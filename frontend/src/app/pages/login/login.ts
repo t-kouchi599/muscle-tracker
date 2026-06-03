@@ -1,7 +1,6 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-
 import { HttpClient } from '@angular/common/http';
 
 @Component({
@@ -12,15 +11,13 @@ import { HttpClient } from '@angular/common/http';
   styleUrls: ['./login.css'],
 })
 export class LoginComponent {
+  private router = inject(Router);
+  private http = inject(HttpClient);
+  private cdr = inject(ChangeDetectorRef);
+
   email = '';
   password = '';
   errorMessage = '';
-
-  constructor(
-    private router: Router,
-    private http: HttpClient,
-    private cdr: ChangeDetectorRef,
-  ) {}
 
   onLogin() {
     this.http

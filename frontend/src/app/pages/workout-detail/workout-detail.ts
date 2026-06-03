@@ -1,7 +1,6 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Component({
@@ -12,6 +11,11 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
   styleUrls: ['./workout-detail.css'],
 })
 export class WorkoutDetailComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private http = inject(HttpClient);
+  private cdr = inject(ChangeDetectorRef);
+
   workout: any = null;
   muscleGroups: any[] = [];
   filteredExercises: any[] = [];
@@ -22,13 +26,6 @@ export class WorkoutDetailComponent implements OnInit {
   editingSetId: number | null = null;
   editWeight = 0;
   editReps = 0;
-
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private http: HttpClient,
-    private cdr: ChangeDetectorRef,
-  ) {}
 
   ngOnInit() {
     const token = localStorage.getItem('token');

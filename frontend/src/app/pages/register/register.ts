@@ -1,7 +1,6 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-
 import { HttpClient } from '@angular/common/http';
 
 @Component({
@@ -12,17 +11,15 @@ import { HttpClient } from '@angular/common/http';
   styleUrls: ['./register.css'],
 })
 export class RegisterComponent {
+  private router = inject(Router);
+  private http = inject(HttpClient);
+  private cdr = inject(ChangeDetectorRef);
+
   displayName = '';
   email = '';
   password = '';
   errorMessage = '';
   successMessage = '';
-
-  constructor(
-    private router: Router,
-    private http: HttpClient,
-    private cdr: ChangeDetectorRef,
-  ) {}
 
   onRegister() {
     this.http
