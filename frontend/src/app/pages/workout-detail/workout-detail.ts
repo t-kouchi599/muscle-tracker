@@ -1,13 +1,12 @@
 import { Component, OnInit, ChangeDetectorRef, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-workout-detail',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule],
   templateUrl: './workout-detail.html',
   styleUrls: ['./workout-detail.css'],
 })
@@ -22,8 +21,8 @@ export class WorkoutDetailComponent implements OnInit {
   filteredExercises: any[] = [];
   selectedMuscleGroupId = '';
   selectedExerciseId = '';
-  newWeight: { [key: number]: number } = {};
-  newReps: { [key: number]: number } = {};
+  newWeight: Record<number, number> = {};
+  newReps: Record<number, number> = {};
   editingSetId: number | null = null;
   editWeight = 0;
   editReps = 0;
