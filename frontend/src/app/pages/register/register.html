@@ -14,8 +14,12 @@
       <input type="password" [(ngModel)]="password" name="password" required />
     </div>
     <button type="submit">登録</button>
-    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
-    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+    @if (successMessage) {
+      <p class="success">{{ successMessage }}</p>
+    }
     <p class="link">アカウントをお持ちの方は<a routerLink="/login">ログイン</a></p>
   </form>
 </div>
